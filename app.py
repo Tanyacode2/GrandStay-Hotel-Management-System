@@ -444,4 +444,12 @@ def checkout_guest_route(booking_id):
 
     return redirect(url_for("checkout"))
 if __name__ == "__main__":
-    app.run(debug=Config.FLASK_DEBUG)
+
+    import os
+
+if __name__ == "__main__":
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
+        debug=Config.FLASK_DEBUG
+    )
