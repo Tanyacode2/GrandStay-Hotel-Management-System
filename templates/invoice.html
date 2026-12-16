@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hotel Invoice</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .invoice {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ddd;
+        }
+
+        h1 {
+            color: #1e3a5f;
+            text-align: center;
+        }
+
+        .details {
+            display: flex;
+            justify-content: space-between;
+            margin: 25px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #1e3a5f;
+            color: white;
+        }
+
+        .total {
+            text-align: right;
+            margin-top: 25px;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .print-btn {
+            display: block;
+            margin: 25px auto;
+            padding: 12px 25px;
+            background: #1e3a5f;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .invoice {
+                box-shadow: none;
+            }
+
+            .print-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="invoice">
+
+    <h1>GRANDSTAY HOTEL</h1>
+    <p style="text-align:center;">Guest Payment Invoice</p>
+
+    <hr>
+
+    <div class="details">
+        <div>
+            <h3>Guest Details</h3>
+            <p>Guest: {{ payment.full_name }}</p>
+            <p>Room: {{ payment.room_number }}</p>
+        </div>
+
+        <div>
+    <h3>Invoice Details</h3>
+    <p>Invoice: {{ payment.invoice_number }}</p>
+    <p>Booking Reference: {{ payment.booking_reference }}</p>
+    <p>Date: {{ payment.payment_date }}</p>
+</div>
+    </div>
+
+    <table>
+        <tr>
+            <th>Description</th>
+            <th>Amount</th>
+        </tr>
+
+        <tr>
+            <td>Room Charges</td>
+            <td>₹{{ payment.base_amount }}</td>
+        </tr>
+
+        <tr>
+            <td>Tax</td>
+            <td>₹{{ payment.tax_amount }}</td>
+        </tr>
+    </table>
+
+    <div class="total">
+        <strong>Total Amount: ₹{{ payment.total_amount }}</strong>
+        <p>Payment Method: {{ payment.payment_method }}</p>
+        <p>Payment Status: {{ payment.payment_status }}</p>
+    </div>
+
+    <hr>
+
+    <p style="text-align:center;">
+        Thank you for choosing GrandStay Hotel!
+    </p>
+
+    <button class="print-btn" onclick="window.print()">
+        Print Invoice
+    </button>
+
+</div>
+
+</body>
+</html>

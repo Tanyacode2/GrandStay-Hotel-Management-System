@@ -1,0 +1,11 @@
+# Web Framework
+Flask>=3.0.0
+
+# MySQL Connector Driver
+mysql-connector-python>=8.3.0
+
+# Environment Variable Manager (.env loader)
+python-dotenv>=1.0.1
+
+# Testing Framework
+pytest>=8.0.0
