@@ -31,7 +31,8 @@ class Config:
     DB_USER = os.getenv("DB_USER", "root")
     DB_PASSWORD = os.getenv("DB_PASSWORD", "")
     DB_NAME = os.getenv("DB_NAME", "hotel_booking_db")
-
+    DB_SSL_CA = os.getenv("DB_SSL_CA", "/etc/secrets/isrgrootx1.pem")
+    DB_SSL_VERIFY_CERT = os.getenv("DB_SSL_VERIFY_CERT", "True") == "True"
     # Database connection dictionary (used by mysql-connector)
     @classmethod
     def get_db_config(cls):
